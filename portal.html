@@ -1,0 +1,63 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusRide • DIU</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102e3a;background:#f3f6f7;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header{max-width:1100px;margin:auto;padding:20px}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.between{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;letter-spacing:-.6px}.brand svg{background:#0b6156;border-radius:14px;padding:8px;width:45px;height:45px}
+small{display:block;font-size:13px;color:#516975;letter-spacing:0;font-weight:500}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,44px);line-height:1.24}
+.hero{background:#103d44;color:white;padding:clamp(24px,4vw,46px);border-radius:24px;position:relative;overflow:hidden}
+.hero p{color:#cde7e5}.badge{background:#e1f4ea;color:#076351;padding:5px 10px;font-size:13px;font-weight:700;border-radius:9px;display:inline-block}
+#login{display:grid;grid-template-columns:1.25fr 1fr;background:white;border-radius:24px;margin:6vh auto;max-width:950px;overflow:hidden;box-shadow:0 20px 50px #103d440b}
+#login form{padding:clamp(24px,4vw,50px);align-self:center}#login .hero{border-radius:0;padding-bottom:0;display:flex;flex-direction:column}#login svg{margin:auto -12% 0;width:124%}
+button,input,select,textarea{font:inherit;padding:11px 15px;border-radius:12px;border:1px solid #ccdadd;min-width:0;max-width:100%;color:inherit;background:white}
+button{cursor:pointer;font-weight:650;border:none;background:#096957;color:white}button:hover{filter:brightness(.92)}button:disabled{opacity:.5}
+button.alt,nav button{background:#e5edef;color:#1d404c}button.bad{background:#a33031}nav button.on{background:#103d44;color:white}
+label{display:grid;gap:5px;margin:12px 0;font-size:15px}form input,form button,textarea{width:100%}
+nav{margin:20px 0}#q{flex:1;min-width:180px}.card,article{background:white;border-radius:18px;padding:20px;margin:12px 0;border:1px solid #dfebef}
+article{display:grid;grid-template-columns:128px 1fr auto;gap:18px;align-items:center;overflow-wrap:anywhere}
+.time{font-size:21px;font-weight:750;color:#075b51}article h3{margin:5px 0}.muted{color:#55707a;font-size:14px}
+.warn{background:#fff3d9;color:#814d00;padding:10px 14px;border-radius:12px;font-size:14px;margin:12px 0}
+#msg{position:sticky;top:5px;z-index:5;background:#fee9e3;color:#7e2c22;border-radius:12px;padding:12px}
+#msg:empty,[hidden]{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#map{height:320px;background:#e8f0e8;position:relative;overflow:hidden;border-radius:16px;isolation:isolate}
+#map img{position:absolute;width:256px;height:256px;max-width:none}
+.pin,.zoom,.credit{position:absolute;z-index:2}.pin{top:50%;left:50%;transform:translate(-50%,-100%);background:#103d44;color:white;padding:8px 12px;border-radius:12px 12px 0 12px;border:3px solid white;box-shadow:0 3px 12px #0004}.zoom{right:10px;top:10px;display:grid;gap:6px}.credit{bottom:0;right:0;background:white;padding:3px;font-size:12px}
+details summary{cursor:pointer;font-weight:bold}footer{padding:20px;text-align:center;font-size:13px;color:#657781}
+@media(max-width:720px){#login{display:block;margin:0}#login svg{width:90%;margin:-5px auto 0}main,header{padding:12px}article{grid-template-columns:1fr;gap:8px;padding:16px}.grid{grid-template-columns:1fr}.time small{display:inline;margin-left:10px}nav{gap:7px}button{padding:10px 12px}.hero h1{font-size:26px}.brand{font-size:18px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.4"><rect x="5" y="3" width="22" height="24" rx="5"/><path d="M6 17H26M10 8H22M9 22H13M19 22H23M9 27V31M23 27V31"/></svg><div>CampusRide<small>Daffodil International University</small></div></div><div class="row" id="profile" hidden><b id="who"></b><button class="alt" id="logout">লগআউট</button></div></header>
+<main><div id="msg" role="alert"></div>
+<div id="login"><section class="hero"><p>DIU &nbsp; / &nbsp; ক্যাম্পাস পরিবহন</p><h1>ক্যাম্পাসের পথে<br>বাস এখন কোথায়?</h1><p>রুট, সময়সূচি ও চলন্ত বাসের অবস্থান দেখুন।</p>
+<svg viewBox="0 0 460 210" aria-hidden="true">
+<circle cx="340" cy="75" r="54" fill="#ffcf77"/><path fill="#23575b" d="M0 152V98H66V55H115V125H139V74H180V150H230V99H275V120H350V84H410V140H460V210H0Z"/>
+<path fill="#548f78" d="M0 168Q110 85 210 151T460 126V210H0Z"/>
+<path stroke="#d5f9dc" stroke-width="3" stroke-dasharray="6 7" fill="none" d="M28 96Q0 0 155 34T343 60"/>
+<path fill="#fb875c" d="M341 87Q294 34 341 30Q388 34 341 87"/><circle cx="341" cy="51" r="9" fill="#fff"/>
+<rect x="54" y="77" width="255" height="96" rx="19" fill="#f1f7eb"/><path fill="#8bdfad" d="M54 136H309V160Q309 173 294 173H68Q54 173 54 160Z"/>
+<path stroke="#103d44" stroke-width="3" d="M55 143H309"/><g fill="#18444c"><rect x="67" y="88" width="37" height="39" rx="5"/><rect x="111" y="88" width="37" height="39" rx="5"/><rect x="155" y="88" width="37" height="39" rx="5"/><rect x="199" y="88" width="37" height="39" rx="5"/><rect x="244" y="88" width="26" height="78" rx="4"/><path d="M278 88H297Q309 88 309 107V127H278Z"/></g>
+<g fill="#19313e" stroke="#ebf5eb" stroke-width="4"><circle cx="105" cy="171" r="18"/><circle cx="216" cy="171" r="18"/></g><path stroke="#b6e4cc" stroke-width="3" d="M0 192H460"/></svg></section>
+<form id="signin"><h2>লগইন করুন</h2><small>শিক্ষার্থী, ড্রাইভার ও অ্যাডমিনের জন্য</small>
+<label>অ্যাকাউন্ট আইডি<input name="name" required autocomplete="username" placeholder="student"></label>
+<label>পাসওয়ার্ড<input type="password" name="password" required autocomplete="current-password"></label>
+<button>প্রবেশ করুন →</button><p></p><small>এই অ্যাপের জন্য তৈরি আইডি ব্যবহার করুন। বিশ্ববিদ্যালয়ের পোর্টালের পাসওয়ার্ড দেবেন না।</small></form></div>
+<div id="home" hidden>
+<section class="hero"><p id="today"></p><h1 id="heading"></h1><div class="row"><span id="total"></span><span class="badge" id="livecount"></span></div></section>
+<div class="warn" id="sample">নমুনা রুট ও সময় রয়েছে। এগুলো DIU-এর অনুমোদিত সময়সূচি নয়।</div>
+<div id="driver" class="card" hidden><h3>ট্রিপের সময় GPS শেয়ার করুন</h3>নিরাপদে দাঁড়িয়ে ট্রিপ শুরু করুন। অ্যাপটি সামনে ও স্ক্রিন চালু রাখুন। লগইন করা শিক্ষার্থী ও অ্যাডমিন লোকেশন দেখতে পারবেন। যাত্রা শেষে শেয়ার বন্ধ করুন।<p id="gps"></p><button id="halt" class="bad" hidden>শেয়ার বন্ধ করুন</button></div>
+<nav><button id="schedule">সময়সূচি</button><button id="live">লাইভ বাস</button><button id="manage" hidden>অ্যাডমিন প্যানেল</button></nav>
+<div id="admin" hidden>
+<form id="edit" class="card"><h2 id="editTitle">নতুন ট্রিপ</h2><input type="hidden" name="id">
+<div class="grid"><label>বাস নম্বর<input name="bus" required maxlength="32"></label><label>রুটের নাম<input name="route" required placeholder="Mirpur → DSC"></label></div>
+<label>স্টপেজগুলো ক্রমানুসারে লিখুন<input name="stops" required placeholder="Mirpur | Birulia | DSC"></label>
+<div class="grid"><label>ছাড়ার সময় (বাংলাদেশ)<input type="time" name="departure" required></label><label>ড্রাইভার আইডি<input name="driver" required value="driver"></label></div>
+<label>দিনের নম্বর (রবি ০ থেকে শনি ৬, ইংরেজি সংখ্যায়)<input name="days" required value="0123456" pattern="[0-6]{1,7}"></label>
+<button>সময়সূচি প্রকাশ করুন</button><button type="button" class="alt" id="cancel">ফর্ম খালি করুন</button></form>
+<details class="card"><summary>শিক্ষার্থী বা ড্রাইভার অ্যাকাউন্ট তৈরি</summary><form id="user"><label>ধরন<select name="role"><option value="student">শিক্ষার্থী</option><option value="driver">ড্রাইভার</option></select></label><label>আইডি<input name="name" required pattern="[a-z0-9_.@\-]{3,80}" autocomplete="off"></label><label>নতুন পাসওয়ার্ড<input name="password" type="password" required minlength="10" autocomplete="new-password"></label><button>তৈরি করুন</button></form></details>
+<details class="card"><summary>CSV থেকে সময়সূচি যুক্ত করুন</summary><p>কলামগুলো sample.csv-এর মতো রাখুন। স্টপেজের মাঝে | দিন। ড্রাইভার আইডি আগে তৈরি করুন। একই বাস বা ড্রাইভারের সময় মিললে পুরো ফাইলটি বাতিল হবে।</p><input id="file" type="file" accept=".csv"><button id="import">ইমপোর্ট</button></details>
+<button class="bad" id="clear">শুধু নমুনা ট্রিপ মুছুন</button></div>
+<section id="mapPanel" class="card" hidden><h2 id="mapTitle"></h2><div id="map"><div id="tiles"></div><div class="pin" id="pin"></div><div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div><a class="credit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div><small id="coords"></small></section>
+<div class="row"><input type="search" id="q" placeholder="বাস, রুট বা স্টপেজ খুঁজুন" aria-label="Search"><select id="day" aria-label="দিন"><option value="">সব দিন</option></select></div>
+<div id="cards"></div><small id="sync"></small></div></main>
+<footer>CampusRide · DIU শিক্ষার্থীদের জন্য স্বতন্ত্র প্রোটোটাইপ</footer>
+<script src="/ride.js"></script></html>

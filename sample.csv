@@ -1,0 +1,7 @@
+bus,route,stops,departure,days,driver
+DEMO-01,Mirpur 10 → DSC,Mirpur 10|Rupnagar|Birulia|Daffodil Smart City,07:00,0123456,driver
+DEMO-02,Uttara → DSC,Uttara House Building|Abdullahpur|Ashulia|Daffodil Smart City,07:20,0123456,driver
+DEMO-03,Dhanmondi → DSC,Dhanmondi|Shyamoli|Gabtoli|Birulia|Daffodil Smart City,08:00,0123456,driver
+DEMO-01,DSC → Mirpur 10,Daffodil Smart City|Birulia|Rupnagar|Mirpur 10,14:30,0123456,driver
+DEMO-02,DSC → Uttara,Daffodil Smart City|Ashulia|Abdullahpur|Uttara House Building,16:00,0123456,driver
+DEMO-03,DSC → Dhanmondi,Daffodil Smart City|Birulia|Gabtoli|Shyamoli|Dhanmondi,17:20,0123456,driver
